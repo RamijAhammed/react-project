@@ -10,7 +10,7 @@ function App() {
     <>
       <Navbar tittle="Portfolio" abouttext="About portfolio" />
       <div className="container my-3">
-        <TextForm heading="Enter the Text to Analyze Below." />
+        <TextForm heading="Enter the Text to Analyze Below" />
       </div>
 
     </>
