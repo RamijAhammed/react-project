@@ -6,7 +6,7 @@ import PropTypes from 'prop-types'
 // props ar perent component childe use kor te pare
 export default function Navbar(props) {
     return (
-        <nav className="navbar navbar-expand-lg bg-info navbar-light ">
+        <nav className={`navbar navbar-expand-lg bg-${props.mode} navbar-${props.mode} `}>
             <div className="container-fluid ">
                 <a className="navbar-brand" href="/">{props.tittle}</a>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -18,14 +18,18 @@ export default function Navbar(props) {
                             <a className="nav-link active" aria-current="page" href="/">Home</a>
                         </li>
                         <li className="nav-item">
-                            <a className="nav-link" href="/">{props.abouttext}</a>
+                            <a className="nav-link active" href="/">{props.abouttext}</a>
                         </li>
 
                     </ul>
-                    <form className="d-flex" role="search">
+                    {/* <form className="d-flex" role="search">
                         <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
                         <button className="btn btn-outline-secondary" type="submit">Search</button>
-                    </form>
+                    </form> */}
+                    <div className={`form-check form-switch text-${props.mode ==='light'?'dark':'light'}`}> {/*jodi mode === light ache dark koro nahole light koro */}
+                        <input className="form-check-input" onClick={props.togglemode} type="checkbox" role="switch" id="switchCheckDefault"/>
+                            <label className="form-check-label" for="switchCheckDefault">Dark Mode</label>
+                    </div>
                 </div>
             </div>
         </nav>
