@@ -1,42 +1,31 @@
 import React, { useState } from 'react'
 
 export default function TextForm(props) {
-    // const [longestWord, setLongestWord] = useState("");
-    // const handleLongestWord =()=>{
-    //     const words = text.trim().split(/\s+/);
-
-    // if (words.length === 0 || words[0] === "") {
-    //     setLongestWord("");
-    //     return;
-    // }
-
-    // let longest = words[0];
-
-    // for (let i = 1; i < words.length; i++) {
-    //     if (words[i].length > longest.length) {
-    //         longest = words[i];
-    //     }
-    // }
-
-    // setLongestWord(longest);
-
-    // }
+   
     const [text, setText] = useState("");
     // conver to uppercase
     const handleUpClick = () => {
         // console.log("Upper case are clicked");
         let newtext = text.toUpperCase();
         setText(newtext);
+        props.showAlert("Converted to Uppercase", "success");
     }
     // conver to lowercase
     const handleLoClick = () => {
         let newtext = text.toLowerCase();
         setText(newtext);
+        props.showAlert("Converted to Lowercase", "success");
     }
     // clear all text
     const handleClClick = () => {
         let newtext = " ";
         setText(newtext);
+        props.showAlert("Text cleared", "success");
+    }
+    // copy text
+    const handleCopyClick = () => {
+        navigator.clipboard.writeText(text);
+        props.showAlert("Copied to clipboard", "success");
     }
     const handleOnChange = (e) => {
         // console.log("On change");
@@ -53,6 +42,7 @@ export default function TextForm(props) {
                     <button className="btn btn-primary mx-1 my-3"  onClick={handleUpClick}>Convert To UpperCase</button>
                     <button className="btn btn-primary mx-1 my-3 " onClick={handleLoClick}>Convert To LowerCase</button>
                     <button className="btn btn-primary mx-1 my-3 " onClick={handleClClick}>Clear All</button>
+                    <button className="btn btn-primary mx-1 my-3 " onClick={handleCopyClick}>Copy Text</button>
                     {/* <button className="btn btn-danger mx-1 my-3 " onClick={handleLongestWord}>Find Longest word</button> */}
                 </div>
             </div>
