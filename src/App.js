@@ -6,7 +6,7 @@ import About from './components/About';
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import TextForm from './components/TextForm';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route} from 'react-router-dom';
 
 
 
@@ -32,7 +32,7 @@ function App() {
       setMode('dark');
       document.body.style.backgroundColor = '#2d2942';
       showAlert("Dark mode has been enabled", "success");
-      document.title = 'Portfolio - Dark mode';
+      // document.title = 'Portfolio - Dark mode';
       // setInterval(()=>{// {akta time por bar bar execute hoi;}
       //   document.title ='r-Protfolio';
 
@@ -47,7 +47,7 @@ function App() {
       setMode('light');
       document.body.style.backgroundColor = 'white';
       showAlert("Light mode has been enabled", "success");
-      document.title = 'Portfolio - Light mode';
+      // document.title = 'Portfolio - Light mode';
     }
 
   }
@@ -59,8 +59,8 @@ function App() {
         <div className="container my-3">
           <Routes>
             {/* exact ta use korte hoi karon akoi nam compnent k ata da kore i.e-user and i.e-uiser/home duto alada */}
-            <Route exact path="/" element={<TextForm showAlert={showAlert} heading="Enter the Text to Analyze Below" mode={mode} />} />
-            <Route exact path="/about" element={<About />} />
+            <Route exact path="/" element={<TextForm showAlert={showAlert} heading="   Word Counter,Character Counter " mode={mode} />} />
+            <Route exact path="/about" element={<About  mode={mode} />} />
 
           </Routes>
 

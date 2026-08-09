@@ -1,39 +1,31 @@
-import React, { useState } from 'react'
+// import React, { useState } from 'react'
+import React  from 'react'
 
-export default function About() {
-    const [myStyle, setMyStyle] = useState({
-        color: 'white',
-        backgroundColor: 'black'
-    })
-    const [btntext, setBtnText] = useState("Enable Dark Mode")
+export default function About(props) {
+    // const [myStyle, setMyStyle] = useState({
+    //     color: 'white',
+    //     backgroundColor: 'black'
+    // })
 
-    let toggleStyle = () => {
-        if (myStyle.color ==='white') {
-            setMyStyle({
-                color: 'black',
-                backgroundColor: 'white'
-            })
-            setBtnText('Enable Dark Mode');
-        }
-        else {
-            setMyStyle({
-                color: 'white',
-                backgroundColor: 'black'
-            })
-            setBtnText('Enable light Mode');
-        }
+    let myStyle ={
+        color: props.mode ==='dark'?'white':'black',
+        backgroundColor :props.mode === 'dark'? ' rgb(45, 41, 66)':'white',
+        border : '1px solid',
+        borderColor : props.mode ==='dark'?'white':'black',
     }
 
 
+    
+
 
     return (
-        <div className='container' style={myStyle}>
+        <div className='container' style={{ color: props.mode ==='dark'?'white':'black'}}>
             <h2 className='my-3'>About us</h2>
             <div className="accordion" id="accordionPanelsStayOpenExample">
                 <div className="accordion-item">
                     <h2 className="accordion-header">
                         <button className="accordion-button" style={myStyle} type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
-                            Accordion Item #1
+                           <strong>Analyze Your Text</strong>
                         </button>
                     </h2>
                     <div id="panelsStayOpen-collapseOne" className="accordion-collapse collapse show">
@@ -45,7 +37,7 @@ export default function About() {
                 <div className="accordion-item">
                     <h2 className="accordion-header">
                         <button className="accordion-button collapsed" style={myStyle} type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
-                            Accordion Item #2
+                          <strong> Free To Use</strong>
                         </button>
                     </h2>
                     <div id="panelsStayOpen-collapseTwo" className="accordion-collapse collapse">
@@ -57,7 +49,7 @@ export default function About() {
                 <div className="accordion-item">
                     <h2 className="accordion-header">
                         <button className="accordion-button collapsed" style={myStyle} type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
-                            Accordion Item #3
+                             <strong>Browser Compatible </strong>
                         </button>
                     </h2>
                     <div id="panelsStayOpen-collapseThree" className="accordion-collapse collapse">
@@ -67,10 +59,7 @@ export default function About() {
                     </div>
                 </div>
             </div>
-            <div className="container">
-
-                <button type="button" onClick={toggleStyle} className="btn btn-primary my-2"> {btntext} </button>
-            </div>
+            
         </div>
     )
 }

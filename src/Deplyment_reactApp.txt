@@ -1,0 +1,16 @@
+
+step-1> Open your package.json and add a homepage field for your project:
+  {"homepage": "https://myusername.github.io/my-app",}
+
+
+step-2> Install gh-pages  :-{npm install --save gh-pages}
+
+step-3>add to scripts in package.json:-{ 
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",}
+
+step-4>Deploy the site by running npm run deploy
+    Then run:{npm run deploy}
+
+Step 5>> For a project page, ensure your project’s settings use {gh-pages} -
+    Finally, make sure GitHub Pages option in your GitHub project settings is set to use the {gh-pages branch}
